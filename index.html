@@ -1,0 +1,1321 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>FarmSense Africa: A Feasibility Study</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <style>
+        :root {
+            --sage-green: #87a96b;
+            --forest-green: #2d5016;
+            --warm-earth: #8b6f47;
+            --deep-blue: #1e3a8a;
+            --soft-cream: #fefdfb;
+            --charcoal: #374151;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--soft-cream);
+            color: var(--charcoal);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        .serif-header {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, var(--sage-green) 0%, var(--forest-green) 100%);
+        }
+        
+        .toc-fixed {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-right: 1px solid #e5e7eb;
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 2rem 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .main-content {
+            margin-left: 280px;
+            min-height: 100vh;
+            transition: margin-left 0.3s ease;
+        }
+        
+        .bento-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            grid-template-rows: auto auto;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .bento-item {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid #f3f4f6;
+        }
+        
+        .hero-title {
+            background: linear-gradient(135deg, var(--forest-green), var(--sage-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .chart-container {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .insight-highlight {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-left: 4px solid var(--deep-blue);
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .citation-link {
+            color: var(--deep-blue);
+            text-decoration: none;
+            border-bottom: 1px dotted var(--deep-blue);
+            transition: all 0.2s ease;
+        }
+        
+        .citation-link:hover {
+            background-color: #f0f9ff;
+            border-bottom-style: solid;
+        }
+        
+        @media (max-width: 1024px) {
+            .toc-fixed {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            
+            .toc-fixed.open {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.25rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-title {
+                font-size: 1.875rem;
+            }
+            .bento-item {
+                padding: 1rem;
+            }
+            .relative.z-10.max-w-6xl.mx-auto.px-4.py-16 {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+  <base target="_blank">
+</head>
+
+  <body>
+    <!-- Mobile Toggle Button -->
+    <button id="toc-toggle" class="fixed top-4 left-4 z-50 bg-white p-2 rounded-full shadow-md lg:hidden">
+      <i class="fas fa-bars text-gray-700"></i>
+    </button>
+
+    <!-- Overlay for mobile TOC -->
+    <div id="toc-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden lg:hidden"></div>
+
+    <!-- Table of Contents -->
+    <nav class="toc-fixed">
+      <div class="mb-8">
+        <h3 class="serif-header text-lg font-semibold text-gray-900 mb-4">Contents</h3>
+        <ul class="space-y-2 text-sm">
+          <li>
+            <a href="#executive-summary" class="text-gray-600 hover:text-gray-900 transition-colors">1. Executive Summary</a>
+          </li>
+          <li>
+            <a href="#problem-analysis" class="text-gray-600 hover:text-gray-900 transition-colors">2. Problem Analysis</a>
+          </li>
+          <li>
+            <a href="#product-overview" class="text-gray-600 hover:text-gray-900 transition-colors">3. Product Overview</a>
+          </li>
+          <li>
+            <a href="#market-size" class="text-gray-600 hover:text-gray-900 transition-colors">4. Market Size</a>
+          </li>
+          <li>
+            <a href="#competitive-landscape" class="text-gray-600 hover:text-gray-900 transition-colors">5. Competitive Landscape</a>
+          </li>
+          <li>
+            <a href="#technical-feasibility" class="text-gray-600 hover:text-gray-900 transition-colors">6. Technical Feasibility</a>
+          </li>
+          <li>
+            <a href="#go-to-market" class="text-gray-600 hover:text-gray-900 transition-colors">7. Go-to-Market Strategy</a>
+          </li>
+          <li>
+            <a href="#financial-projections" class="text-gray-600 hover:text-gray-900 transition-colors">8. Financial Projections</a>
+          </li>
+          <li>
+            <a href="#risk-analysis" class="text-gray-600 hover:text-gray-900 transition-colors">9. Risk Analysis</a>
+          </li>
+          <li>
+            <a href="#conclusion" class="text-gray-600 hover:text-gray-900 transition-colors">10. Conclusion</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Hero Section -->
+      <section class="relative overflow-hidden">
+        <div class="hero-gradient min-h-screen flex items-center">
+          <div class="absolute inset-0 bg-black opacity-20"></div>
+          <div class="relative z-10 max-w-6xl mx-auto px-4 py-16">
+            <div class="bento-grid">
+              <!-- Main Title -->
+              <div class="bento-item col-span-2">
+                <h1 class="serif-header text-5xl lg:text-6xl font-bold mb-6 hero-title leading-tight">
+                  <em>FarmSense Africa</em>
+                  <br/>
+                  <span class="text-4xl lg:text-5xl">A Feasibility Study</span>
+                </h1>
+                <p class="text-xl text-gray-700 mb-8 leading-relaxed">
+                  Unlocking Africa&#39;s agricultural potential through integrated farm-to-market technology,
+                  AI-powered productivity, and immutable traceability for 33+ million smallholder farmers.
+                </p>
+                <div class="flex items-center space-x-6">
+                  <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg px-4 py-2">
+                    <span class="text-sm font-medium text-gray-700">Pre-Seed Investment</span>
+                    <div class="text-2xl font-bold text-white">$2.5M</div>
+                  </div>
+                  <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg px-4 py-2">
+                    <span class="text-sm font-medium text-gray-700">Projected Users (Year 3)</span>
+                    <div class="text-2xl font-bold text-white">100,000+</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Key Highlights -->
+              <div class="bento-item">
+                <h3 class="serif-header text-xl font-semibold mb-4 text-gray-900">Key Highlights</h3>
+                <ul class="space-y-3">
+                  <li class="flex items-start">
+                    <i class="fas fa-seedling text-green-600 mt-1 mr-3"></i>
+                    <span class="text-sm">AI-powered daily farming tasks increase yields by up to 20%</span>
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-shield-alt text-blue-600 mt-1 mr-3"></i>
+                    <span class="text-sm">Escrow-protected marketplace builds trust and reduces risk</span>
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-globe-africa text-purple-600 mt-1 mr-3"></i>
+                    <span class="text-sm">EUDR compliance creates immediate market access opportunity</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Visual Element -->
+              <div class="bento-item">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.solidaridadnetwork.org/b393ce804cb8dfe0cb1299256a8ee201ce4094f6.jpg" alt="Smallholder farmer using smartphone with crops in African field" class="w-full h-48 object-cover rounded-lg mb-4" size="medium" aspect="wide" color="green" style="photo" query="smallholder farmer smartphone africa" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+                <p class="text-sm text-gray-600 italic">
+                  Bridging the digital divide for Africa&#39;s 33+ million smallholder farmers
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Executive Summary -->
+      <section id="executive-summary" class="py-16 px-4">
+        <div class="max-w-4xl mx-auto">
+          <h2 class="serif-header text-4xl font-bold mb-8 text-gray-900">1. Executive Summary</h2>
+
+          <div class="insight-highlight">
+            <p class="text-lg font-medium text-blue-900">
+              FarmSense Africa is a highly feasible and commercially viable agritech platform designed to address the systemic inefficiencies in the African agricultural value chain.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-8 mb-12">
+            <div>
+              <h3 class="serif-header text-2xl font-semibold mb-4 text-gray-900">The Opportunity</h3>
+              <p class="text-gray-700 mb-4">
+                The African agricultural sector stands at a digital transformation inflection point. With smallholder farmers producing over 70% of the continent&#39;s food yet facing systemic challenges, the emergence of regulations like the <strong>EU Deforestation Regulation (EUDR)</strong> creates unprecedented demand for traceability solutions.
+              </p>
+              <p class="text-gray-700">
+                This regulatory pressure, combined with rapid mobile technology adoption, creates a unique opportunity for a platform that bridges productivity gaps, market access barriers, and trust deficits.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="serif-header text-2xl font-semibold mb-4 text-gray-900">The Solution</h3>
+              <p class="text-gray-700 mb-4">
+                FarmSense Africa integrates five core pillars into a single ecosystem:
+              </p>
+              <ul class="space-y-2 text-gray-700">
+                <li><i class="fas fa-check-circle text-green-600 mr-2"></i>AI-powered farm management</li>
+                <li><i class="fas fa-check-circle text-green-600 mr-2"></i>Immutable traceability &amp; provenance</li>
+                <li><i class="fas fa-check-circle text-green-600 mr-2"></i>Secure marketplace with escrow</li>
+                <li><i class="fas fa-check-circle text-green-600 mr-2"></i>Verified farm input store</li>
+                <li><i class="fas fa-check-circle text-green-600 mr-2"></i>Comprehensive audit trail</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3 class="serif-header text-2xl font-semibold mb-6 text-gray-900">Market Validation</h3>
+          <div class="grid md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-lg shadow-sm border">
+              <div class="text-3xl font-bold text-green-600 mb-2">$1B+</div>
+              <div class="text-sm text-gray-600">Annual export value at risk from EUDR non-compliance</div>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-sm border">
+              <div class="text-3xl font-bold text-blue-600 mb-2">33M</div>
+              <div class="text-sm text-gray-600">Smallholder farmers in Nigeria alone</div>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-sm border">
+              <div class="text-3xl font-bold text-purple-600 mb-2">13.8%</div>
+              <div class="text-sm text-gray-600">Projected CAGR for African e-commerce market</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Problem Analysis -->
+      <section id="problem-analysis" class="py-16 px-4 bg-gray-50">
+        <div class="max-w-4xl mx-auto">
+          <h2 class="serif-header text-4xl font-bold mb-8 text-gray-900">2. Problem Analysis: The African Agricultural Landscape</h2>
+
+          <div class="mb-12">
+            <h3 class="serif-header text-2xl font-semibold mb-6 text-gray-900">Core Challenges for Smallholder Farmers</h3>
+
+            <div class="space-y-8">
+              <div class="bg-white p-6 rounded-lg shadow-sm">
+                <h4 class="text-xl font-semibold mb-4 text-gray-900">
+                  <i class="fas fa-exclamation-triangle text-red-500 mr-2"></i>
+                  Poor Farming Practices and Low Yields
+                </h4>
+                <p class="text-gray-700 mb-4">
+                  Traditional farming methods and limited access to modern techniques result in chronically low productivity. <a href="https://farmonaut.com/africa/ai-powered-farming-boosting-jos-agriculture-by-20" class="citation-link">AI-powered platforms like AgriPilot.ai demonstrate potential to increase yields by up to 20%</a> while reducing resource consumption.
+                </p>
+                <div class="insight-highlight">
+                  <p class="text-sm">
+                    <strong>Key Insight:</strong> The gap between current and potential yields is vast, with technology adoption being the primary barrier rather than lack of solutions.
+                  </p>
+                </div>
+              </div>
+
+              <div class="bg-white p-6 rounded-lg shadow-sm">
+                <h4 class="text-xl font-semibold mb-4 text-gray-900">
+                  <i class="fas fa-university text-blue-500 mr-2"></i>
+                  Lack of Access to Quality Inputs and Finance
+                </h4>
+                <p class="text-gray-700 mb-4">
+                  <a href="https://openjicareport.jica.go.jp/pdf/12376083.pdf" class="citation-link">Despite agriculture contributing nearly 25% to Nigeria&#39;s GDP</a>, farmers face immense challenges securing capital due to being categorized as high-risk borrowers by traditional financial institutions.
+                </p>
+                <div class="bg-blue-50 p-4 rounded-lg">
+                  <p class="text-sm text-blue-800">
+                    <i class="fas fa-quote-left mr-2"></i>
+                    &#34;Financial exclusion is the major reason farmers require innovative financing solutions&#34;
+                    <em class="block mt-1 text-xs">— Onyeka Akumah, Farmcrowdy co-founder</em>
+                  </p>
+                </div>
+              </div>
+
+              <div class="bg-white p-6 rounded-lg shadow-sm">
+                <h4 class="text-xl font-semibold mb-4 text-gray-900">
+                  <i class="fas fa-link text-green-500 mr-2"></i>
+                  Inadequate Market Linkages and Price Volatility
+                </h4>
+                <p class="text-gray-700 mb-4">
+                  <a href="https://www.mdpi.com/2071-1050/16/15/6496" class="citation-link">Smallholder farmers face restricted market access</a>, forcing reliance on local channels where intermediaries capture significant value, suppressing farmer incomes.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-12">
+            <h3 class="serif-header text-2xl font-semibold mb-6 text-gray-900">The Traceability Imperative</h3>
+
+            <div class="bg-gradient-to-r from-red-50 to-orange-50 p-6 rounded-lg mb-6">
+              <h4 class="text-xl font-semibold mb-4 text-red-900">
+                <i class="fas fa-globe-europe text-red-600 mr-2"></i>
+                EU Deforestation Regulation (EUDR) Impact
+              </h4>
+              <p class="text-gray-700 mb-4">
+                <a href="https://www.scsglobalservices.com/news/nigeria-risks-trade-as-eu-sets-december-2025-deadline-for-deforestation-compliance" class="citation-link">With a compliance deadline of December 31, 2025</a>, the EUDR mandates strict due diligence requirements for commodities entering the EU market.
+              </p>
+              <div class="grid md:grid-cols-2 gap-4">
+                <div class="bg-white p-4 rounded-lg">
+                  <div class="text-2xl font-bold text-red-600">$3B+</div>
+                  <div class="text-sm text-gray-600">Potential annual economic loss for Nigeria</div>
+                </div>
+                <div class="bg-white p-4 rounded-lg">
+                  <div class="text-2xl font-bold text-orange-600">90%+</div>
+                  <div class="text-sm text-gray-600">Cocoa produced by smallholders in West Africa</div>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-gray-700 mb-4">
+              <a href="https://tribuneonlineng.com/nigeria-risks-losing-3bn-annually-over-non-compliance-with-eudr-agric-minister/" class="citation-link">The Nigerian government has launched a comprehensive national strategy</a> to ensure compliance, viewing this challenge as an opportunity to modernize the agricultural sector.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Product Overview -->
+      <section id="product-overview" class="py-16 px-4">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="serif-header text-4xl font-bold mb-8 text-gray-900">3. Product Overview: The FarmSense Africa Platform</h2>
+
+          <p class="text-lg text-gray-700 mb-12 text-center italic">
+            FarmSense Africa is a farm-to-market agricultural technology platform that connects farmers, suppliers, buyers, and administrators across Africa. It combines farm management, marketplace, and supply chain traceability into one system.
+          </p>
+
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+            <!-- Farm Management -->
+            <div class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-green-500">
+              <div class="flex items-center mb-4">
+                <i class="fas fa-seedling text-green-500 text-2xl mr-3"></i>
+                <h3 class="serif-header text-xl font-semibold">Farm Management</h3>
+              </div>
+              <ul class="space-y-2 text-sm text-gray-700">
+                <li><i class="fas fa-map-marker-alt text-green-400 mr-2"></i>Crop batch registration with geo-tagging</li>
+                <li><i class="fas fa-robot text-green-400 mr-2"></i>AI-powered daily task generation (8-15 tasks/day)</li>
+                <li><i class="fas fa-cloud-sun text-green-400 mr-2"></i>Real-time weather integration</li>
+              </ul>
+            </div>
+
+            <!-- Traceability -->
+            <div class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-blue-500">
+              <div class="flex items-center mb-4">
+                <i class="fas fa-search text-blue-500 text-2xl mr-3"></i>
+                <h3 class="serif-header text-xl font-semibold">Traceability &amp; Provenance</h3>
+              </div>
+              <ul class="space-y-2 text-sm text-gray-700">
+                <li><i class="fas fa-history text-blue-400 mr-2"></i>Immutable traceability logs</li>
+                <li><i class="fas fa-leaf text-blue-400 mr-2"></i>Automated sustainability scoring (0-100)</li>
+                <li><i class="fas fa-certificate text-blue-400 mr-2"></i>Verification requests for premium markets</li>
+              </ul>
+            </div>
+
+            <!-- Marketplace -->
+            <div class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-purple-500">
+              <div class="flex items-center mb-4">
+                <i class="fas fa-store text-purple-500 text-2xl mr-3"></i>
+                <h3 class="serif-header text-xl font-semibold">Marketplace with Escrow</h3>
+              </div>
+              <ul class="space-y-2 text-sm text-gray-700">
+                <li><i class="fas fa-handshake text-purple-400 mr-2"></i>Secure buyer-seller transactions</li>
+                <li><i class="fas fa-shield-alt text-purple-400 mr-2"></i>Escrow protection flow</li>
+                <li><i class="fas fa-link text-purple-400 mr-2"></i>Integration with crop batch history</li>
+              </ul>
+            </div>
+
+            <!-- Input Store -->
+            <div class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-orange-500">
+              <div class="flex items-center mb-4">
+                <i class="fas fa-shopping-cart text-orange-500 text-2xl mr-3"></i>
+                <h3 class="serif-header text-xl font-semibold">Farm Input Store</h3>
+              </div>
+              <ul class="space-y-2 text-sm text-gray-700">
+                <li><i class="fas fa-check-double text-orange-400 mr-2"></i>Verified supplier connections</li>
+                <li><i class="fas fa-lock text-orange-400 mr-2"></i>Secure purchases via escrow</li>
+                <li><i class="fas fa-sync text-orange-400 mr-2"></i>Direct input logging to batches</li>
+              </ul>
+            </div>
+
+            <!-- Audit Trail -->
+            <div class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-red-500">
+              <div class="flex items-center mb-4">
+                <i class="fas fa-clipboard-list text-red-500 text-2xl mr-3"></i>
+                <h3 class="serif-header text-xl font-semibold">Comprehensive Audit Trail</h3>
+              </div>
+              <ul class="space-y-2 text-sm text-gray-700">
+                <li><i class="fas fa-database text-red-400 mr-2"></i>Immutable system logging</li>
+                <li><i class="fas fa-balance-scale text-red-400 mr-2"></i>Dispute resolution support</li>
+                <li><i class="fas fa-clipboard-check text-red-400 mr-2"></i>Compliance and auditing</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="bg-gray-50 p-8 rounded-lg">
+            <h3 class="serif-header text-2xl font-semibold mb-6 text-gray-900">The Complete Journey</h3>
+            <div class="grid md:grid-cols-2 gap-8">
+              <div>
+                <img src="https://kimi-web-img.moonshot.cn/img/cropsense.africa/87c1393eef1036373d7b7e9a7b972bee4469c382.png" alt="FarmSense Africa platform showing farm management interface" class="w-full h-48 object-cover rounded-lg mb-4" size="medium" aspect="wide" style="photo" query="FarmSense Africa farm management software interface" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+              </div>
+              <div class="flex items-center">
+                <div class="space-y-3 text-sm">
+                  <div class="flex items-center">
+                    <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center text-white text-xs font-bold mr-3">1</div>
+                    <span>Farm Registration</span>
+                  </div>
+                  <div class="flex items-center">
+                    <div class="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center text-white text-xs font-bold mr-3">2</div>
+                    <span>Daily AI Tasks → [Logged to Traceability]</span>
+                  </div>
+                  <div class="flex items-center">
+                    <div class="w-6 h-6 bg-orange-500 rounded-full flex items-center justify-center text-white text-xs font-bold mr-3">3</div>
+                    <span>Input Application → [Logged with Sustainability Score]</span>
+                  </div>
+                  <div class="flex items-center">
+                    <div class="w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center text-white text-xs font-bold mr-3">4</div>
+                    <span>Harvest → [Linked to Crop Batch History]</span>
+                  </div>
+                  <div class="flex items-center">
+                    <div class="w-6 h-6 bg-red-500 rounded-full flex items-center justify-center text-white text-xs font-bold mr-3">5</div>
+                    <span>Marketplace Listing → [Shows Full Provenance]</span>
+                  </div>
+                  <div class="flex items-center">
+                    <div class="w-6 h-6 bg-indigo-500 rounded-full flex items-center justify-center text-white text-xs font-bold mr-3">6</div>
+                    <span>Buyer Purchase → [Escrow Protection]</span>
+                  </div>
+                  <div class="flex items-center">
+                    <div class="w-6 h-6 bg-teal-500 rounded-full flex items-center justify-center text-white text-xs font-bold mr-3">7</div>
+                    <span>Delivery + PIN Confirmation</span>
+                  </div>
+                  <div class="flex items-center">
+                    <div class="w-6 h-6 bg-pink-500 rounded-full flex items-center justify-center text-white text-xs font-bold mr-3">8</div>
+                    <span>Payout to Farmer</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Market Size -->
+      <section id="market-size" class="py-16 px-4 bg-gray-50">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="serif-header text-4xl font-bold mb-8 text-gray-900">4. Market Size and Opportunity</h2>
+
+          <div class="mb-12">
+            <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-8 rounded-lg">
+              <h3 class="serif-header text-2xl font-semibold mb-6 text-gray-900">Total Addressable Market (TAM)</h3>
+              <div class="grid md:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-sm text-center">
+                  <div class="text-3xl font-bold text-blue-600 mb-2">$317B</div>
+                  <div class="text-sm text-gray-600">African E-commerce Market 2024</div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm text-center">
+                  <div class="text-3xl font-bold text-indigo-600 mb-2">$1.02T</div>
+                  <div class="text-sm text-gray-600">Projected Market Size 2033</div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm text-center">
+                  <div class="text-3xl font-bold text-purple-600 mb-2">60M+</div>
+                  <div class="text-sm text-gray-600">Smallholder Farmers (SSA)</div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm text-center">
+                  <div class="text-3xl font-bold text-teal-600 mb-2">13.8%</div>
+                  <div class="text-sm text-gray-600">Projected CAGR</div>
+                </div>
+              </div>
+              <p class="text-gray-700 mt-6">
+                <a href="https://www.imarcgroup.com/africa-e-commerce-market" class="citation-link">The African e-commerce market is projected to grow from $317.0 billion in 2024 to $1,017.0 billion by 2033</a>, driven by increasing internet penetration and mobile money adoption.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-8 mb-12">
+            <div class="bg-white p-8 rounded-lg shadow-sm">
+              <h3 class="serif-header text-xl font-semibold mb-4 text-gray-900">Serviceable Addressable Market (SAM)</h3>
+              <ul class="space-y-3 text-gray-700">
+                <li class="flex items-start">
+                  <i class="fas fa-map-marker-alt text-blue-500 mt-1 mr-3"></i>
+                  <span><strong>Nigerian Agricultural Market:</strong> 25% of GDP, 33M smallholder farmers</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-seedling text-green-500 mt-1 mr-3"></i>
+                  <span><strong>Target Crops:</strong> Cassava, maize, rice, vegetables, yam, plantain</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-globe text-purple-500 mt-1 mr-3"></i>
+                  <span><strong>Export-Oriented Products:</strong> Cocoa, palm oil, sesame seeds</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="bg-white p-8 rounded-lg shadow-sm">
+              <h3 class="serif-header text-xl font-semibold mb-4 text-gray-900">Serviceable Obtainable Market (SOM)</h3>
+              <ul class="space-y-3 text-gray-700">
+                <li class="flex items-start">
+                  <i class="fas fa-location-arrow text-red-500 mt-1 mr-3"></i>
+                  <span><strong>Initial Launch:</strong> Southwest Nigeria (Oyo, Ogun, Lagos)</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-users text-orange-500 mt-1 mr-3"></i>
+                  <span><strong>Year 1 Target:</strong> 1,000 farmers + 25 buyers</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-chart-line text-teal-500 mt-1 mr-3"></i>
+                  <span><strong>Revenue Target:</strong> $1M+ annual by Year 3</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="insight-highlight">
+            <p class="text-lg font-medium text-blue-900 mb-2">Mobile Money Revolution</p>
+            <p class="text-gray-700">
+              <a href="https://www.techinafrica.com/mobile-money-trends-in-african-marketplaces-2025/" class="citation-link">The Africa mobile money market is projected to grow from $804.10M in 2024 to $3.66B by 2033</a>, with Kenya&#39;s M-Pesa processing over 1.5 million agricultural transactions monthly.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Competitive Landscape -->
+      <section id="competitive-landscape" class="py-16 px-4">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="serif-header text-4xl font-bold mb-8 text-gray-900">5. Competitive Landscape</h2>
+
+          <div class="mb-12">
+            <h3 class="serif-header text-2xl font-semibold mb-6 text-gray-900">Local Competitors in Nigeria</h3>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+              <div class="bg-white p-6 rounded-lg shadow-sm">
+                <h4 class="text-xl font-semibold mb-4 text-gray-900">
+                  <img src="https://kimi-web-img.moonshot.cn/img/media.licdn.com/f849bf35a9e53be00b8a87a3ffab50afe5c950b9" alt="FarmCrowdy company logo" class="w-8 h-8 rounded mr-2 inline" size="small" aspect="square" query="FarmCrowdy logo" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+                  FarmCrowdy
+                </h4>
+                <p class="text-gray-700 mb-4 text-sm">
+                  <a href="https://nairametrics.com/2018/03/26/this-is-farmcrowdy-the-startup-that-recently-raised-%E2%82%A699-million-equity-free-grant/" class="citation-link">Pioneering crowdfunding platform that connected farmers with sponsors</a>, having engaged with over 182,000 farmers across Nigeria.
+                </p>
+                <div class="bg-blue-50 p-3 rounded-lg">
+                  <p class="text-xs text-blue-800">
+                    <strong>Evolution:</strong> Pivoted from crowdfunding to comprehensive agritech platform offering structured finance, data analytics, and market access after facing sector-wide trust challenges.
+                  </p>
+                </div>
+              </div>
+
+              <div class="bg-white p-6 rounded-lg shadow-sm">
+                <h4 class="text-xl font-semibold mb-4 text-gray-900">
+                  <img src="https://kimi-web-img.moonshot.cn/img/pbs.twimg.com/e9765e572b797ceeec92c6c348e42ce1f496cd4b.jpg" alt="AFEX commodities exchange logo" class="w-8 h-8 rounded mr-2 inline" size="small" aspect="square" query="AFEX commodities exchange logo" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+                  AFEX (Commodities Exchange)
+                </h4>
+                <p class="text-gray-700 mb-4 text-sm">
+                  <a href="https://openjicareport.jica.go.jp/pdf/12376083.pdf" class="citation-link">Operates as a full-fledged commodity exchange with electronic warehouse receipt system</a>, boasting 350,000 registered members and 19,000 supported cooperatives.
+                </p>
+                <div class="bg-green-50 p-3 rounded-lg">
+                  <p class="text-xs text-green-800">
+                    <strong>Key Innovation:</strong> e-warehouse receipts serve as collateral for loans from partner financial institutions.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-12">
+            <h3 class="serif-header text-2xl font-semibold mb-6 text-gray-900">Regional and Continental Competitors</h3>
+
+            <div class="bg-gradient-to-r from-green-50 to-teal-50 p-8 rounded-lg mb-8">
+              <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                  <h4 class="text-xl font-semibold mb-4 text-gray-900">
+                    <img src="https://kimi-web-img.moonshot.cn/img/images.squarespace-cdn.com/5f71aad061d940c2e55325b8cf81e3cdaa20133c.png" alt="Twiga Foods company logo" class="w-8 h-8 rounded mr-2 inline" size="small" aspect="square" query="Twiga Foods logo" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+                    Twiga Foods (Kenya)
+                  </h4>
+                  <p class="text-gray-700 mb-4">
+                    <a href="https://agribusinessspace.com/case-studies-in-revolutionizing-agribusiness-supply-chain-management/" class="citation-link">Mobile-based platform connecting farmers directly with vendors</a>, successfully disintermediating the traditional supply chain and enhancing transparency.
+                  </p>
+                </div>
+                <div>
+                  <h4 class="text-xl font-semibold mb-4 text-gray-900">M-Farm (Kenya)</h4>
+                  <p class="text-gray-700">
+                    <a href="https://www.mdpi.com/2071-1050/16/15/6496" class="citation-link">Focuses on price discovery and market information</a>, providing farmers with real-time market prices to make informed selling decisions.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-8 rounded-lg shadow-sm">
+            <h3 class="serif-header text-2xl font-semibold mb-6 text-gray-900">FarmSense Africa&#39;s Unique Value Proposition</h3>
+
+            <div class="grid md:grid-cols-3 gap-6">
+              <div class="text-center">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i class="fas fa-link text-green-600 text-2xl"></i>
+                </div>
+                <h4 class="font-semibold mb-2">True Seed-to-Market Integration</h4>
+                <p class="text-sm text-gray-700">Single platform accompanying farmer from planting to sale, creating seamless data flow and operational efficiency</p>
+              </div>
+              <div class="text-center">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i class="fas fa-search text-blue-600 text-2xl"></i>
+                </div>
+                <h4 class="font-semibold mb-2">Comprehensive Traceability &amp; AI</h4>
+                <p class="text-sm text-gray-700">Granular, batch-level logging integrated with AI-powered recommendations creates direct link between sustainable practices and market value</p>
+              </div>
+              <div class="text-center">
+                <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i class="fas fa-shield-alt text-purple-600 text-2xl"></i>
+                </div>
+                <h4 class="font-semibold mb-2">Multi-Role Ecosystem with Escrow</h4>
+                <p class="text-sm text-gray-700">Secure marketplace addressing trust deficit through integrated escrow system, protecting both buyers and sellers</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Technical Feasibility -->
+      <section id="technical-feasibility" class="py-16 px-4 bg-gray-50">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="serif-header text-4xl font-bold mb-8 text-gray-900">6. Technical and Operational Feasibility</h2>
+
+          <div class="grid md:grid-cols-2 gap-8 mb-12">
+            <div class="bg-white p-8 rounded-lg shadow-sm">
+              <h3 class="serif-header text-xl font-semibold mb-6 text-gray-900">Technical Architecture</h3>
+              <ul class="space-y-4">
+                <li class="flex items-start">
+                  <i class="fas fa-mobile-alt text-blue-500 mt-1 mr-3"></i>
+                  <div>
+                    <strong>Mobile-First Platform</strong>
+                    <p class="text-sm text-gray-600">Optimized for low-end Android devices with offline-first functionality</p>
+                  </div>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-cloud text-green-500 mt-1 mr-3"></i>
+                  <div>
+                    <strong>Scalable Cloud Infrastructure</strong>
+                    <p class="text-sm text-gray-600">Microservices architecture on AWS/Google Cloud for high availability</p>
+                  </div>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-brain text-purple-500 mt-1 mr-3"></i>
+                  <div>
+                    <strong>AI &amp; Data Analytics</strong>
+                    <p class="text-sm text-gray-600">Machine learning models for personalized task recommendations</p>
+                  </div>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-link text-orange-500 mt-1 mr-3"></i>
+                  <div>
+                    <strong>Blockchain Integration</strong>
+                    <p class="text-sm text-gray-600">Immutable traceability records with tamper-proof verification</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="bg-white p-8 rounded-lg shadow-sm">
+              <h3 class="serif-header text-xl font-semibold mb-6 text-gray-900">Operational Model</h3>
+              <ul class="space-y-4">
+                <li class="flex items-start">
+                  <i class="fas fa-user-tie text-blue-500 mt-1 mr-3"></i>
+                  <div>
+                    <strong>Digital Field Agent Network</strong>
+                    <p class="text-sm text-gray-600">Local agents equipped with smartphones for farmer onboarding and support</p>
+                  </div>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-users text-green-500 mt-1 mr-3"></i>
+                  <div>
+                    <strong>Farmer Aggregation &amp; Clustering</strong>
+                    <p class="text-sm text-gray-600">Grouping farmers for scale efficiency and collective bargaining power</p>
+                  </div>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-handshake text-purple-500 mt-1 mr-3"></i>
+                  <div>
+                    <strong>Strategic Partnerships</strong>
+                    <p class="text-sm text-gray-600">Collaboration with cooperatives and NGOs for rapid farmer aggregation</p>
+                  </div>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-graduation-cap text-orange-500 mt-1 mr-3"></i>
+                  <div>
+                    <strong>Training Programs</strong>
+                    <p class="text-sm text-gray-600">Comprehensive digital literacy and agricultural training</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="bg-white p-8 rounded-lg shadow-sm mb-8">
+            <h3 class="serif-header text-2xl font-semibold mb-6 text-gray-900">Pilot Program Objectives</h3>
+            <div class="grid md:grid-cols-3 gap-6">
+              <div class="text-center">
+                <div class="text-3xl font-bold text-blue-600 mb-2">1,000</div>
+                <div class="text-sm text-gray-600 mb-2">Target Farmers</div>
+                <p class="text-xs text-gray-500">Southwest Nigeria pilot launch</p>
+              </div>
+              <div class="text-center">
+                <div class="text-3xl font-bold text-green-600 mb-2">3</div>
+                <div class="text-sm text-gray-600 mb-2">Focus Crops</div>
+                <p class="text-xs text-gray-500">Cassava, maize, vegetables</p>
+              </div>
+              <div class="text-center">
+                <div class="text-3xl font-bold text-purple-600 mb-2">12</div>
+                <div class="text-sm text-gray-600 mb-2">Pilot Months</div>
+                <p class="text-xs text-gray-500">Validation and iteration period</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="insight-highlight">
+            <p class="text-lg font-medium text-blue-900">Infrastructure Resilience</p>
+            <p class="text-gray-700">
+              Designed for African operating conditions with offline-first functionality, low-bandwidth optimization, and solar charging support for device sustainability in rural areas with unreliable connectivity and power.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Go-to-Market Strategy -->
+      <section id="go-to-market" class="py-16 px-4">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="serif-header text-4xl font-bold mb-8 text-gray-900">7. Go-to-Market Strategy</h2>
+
+          <div class="mb-12">
+            <h3 class="serif-header text-2xl font-semibold mb-6 text-gray-900">Nigeria Launch Model</h3>
+
+            <div class="bg-gradient-to-r from-green-50 to-blue-50 p-8 rounded-lg mb-8">
+              <h4 class="text-xl font-semibold mb-4 text-gray-900">
+                <i class="fas fa-map-marker-alt text-green-600 mr-2"></i>
+                Southwest Nigeria Focus
+              </h4>
+              <p class="text-gray-700 mb-6">
+                Strategic launch in <strong>Oyo, Ogun, Ondo, Osun, Ekiti, and Lagos states</strong> - major agricultural hub with diverse crop cultivation and proximity to large urban markets.
+              </p>
+
+              <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white p-4 rounded-lg">
+                  <h5 class="font-semibold mb-2 text-green-700">Crop Focus</h5>
+                  <ul class="text-sm text-gray-700 space-y-1">
+                    <li>• Cassava (staple + industrial)</li>
+                    <li>• Maize (human + animal feed)</li>
+                    <li>• Vegetables (high-value perishables)</li>
+                  </ul>
+                </div>
+                <div class="bg-white p-4 rounded-lg">
+                  <h5 class="font-semibold mb-2 text-blue-700">Market Advantages</h5>
+                  <ul class="text-sm text-gray-700 space-y-1">
+                    <li>• High concentration of commercial farmers</li>
+                    <li>• Existing input supplier networks</li>
+                    <li>• Proximity to Lagos market demand</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-12">
+            <h3 class="serif-header text-2xl font-semibold mb-6 text-gray-900">Pan-African Expansion Plan</h3>
+
+            <div class="bg-white p-8 rounded-lg shadow-sm mb-8">
+              <img src="https://kimi-web-img.moonshot.cn/img/media.springernature.com/b1ebe596338f30a7f93dbdbed699497f9905b605.png" alt="African agricultural market expansion" class="w-full h-64 object-cover rounded-lg mb-6" size="medium" aspect="wide" style="photo" query="african agriculture expansion" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+
+              <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                  <h4 class="text-xl font-semibold mb-4 text-gray-900">
+                    <i class="fas fa-globe-africa text-green-600 mr-2"></i>
+                    Phase 1: West Africa Expansion
+                  </h4>
+                  <div class="space-y-3">
+                    <div class="flex items-center">
+                      <div class="w-3 h-3 bg-blue-500 rounded-full mr-3"></div>
+                      <span><strong>Ghana:</strong> Cocoa and palm oil focus</span>
+                    </div>
+                    <div class="flex items-center">
+                      <div class="w-3 h-3 bg-green-500 rounded-full mr-3"></div>
+                      <span><strong>Benin:</strong> Maize and cassava expansion</span>
+                    </div>
+                    <div class="flex items-center">
+                      <div class="w-3 h-3 bg-purple-500 rounded-full mr-3"></div>
+                      <span><strong>Côte d&#39;Ivoire:</strong> Premium cocoa market</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <h4 class="text-xl font-semibold mb-4 text-gray-900">
+                    <i class="fas fa-globe-africa text-blue-600 mr-2"></i>
+                    Phase 2: East Africa Expansion
+                  </h4>
+                  <div class="space-y-3">
+                    <div class="flex items-center">
+                      <div class="w-3 h-3 bg-teal-500 rounded-full mr-3"></div>
+                      <span><strong>Kenya:</strong> Mature mobile money ecosystem</span>
+                    </div>
+                    <div class="flex items-center">
+                      <div class="w-3 h-3 bg-orange-500 rounded-full mr-3"></div>
+                      <span><strong>Rwanda:</strong> Coffee and tea focus</span>
+                    </div>
+                    <div class="flex items-center">
+                      <div class="w-3 h-3 bg-pink-500 rounded-full mr-3"></div>
+                      <span><strong>Uganda:</strong> Horticultural products</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="insight-highlight">
+              <p class="text-lg font-medium text-blue-900 mb-2">Localization Strategy</p>
+              <p class="text-gray-700">
+                Deep localization beyond language translation - adapting to local agricultural context, crop preferences, farming practices, and regulatory environments while maintaining core platform functionality.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Financial Projections -->
+      <section id="financial-projections" class="py-16 px-4 bg-gray-50">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="serif-header text-4xl font-bold mb-8 text-gray-900">8. Financial Projections and Business Model</h2>
+
+          <div class="grid md:grid-cols-2 gap-8 mb-12">
+            <div class="bg-white p-8 rounded-lg shadow-sm">
+              <h3 class="serif-header text-xl font-semibold mb-6 text-gray-900">Revenue Model</h3>
+              <div class="space-y-4">
+                <div class="flex items-center p-3 bg-green-50 rounded-lg">
+                  <i class="fas fa-percentage text-green-600 mr-3"></i>
+                  <div>
+                    <strong>Marketplace Commissions</strong>
+                    <p class="text-sm text-gray-600">2-5% on produce transactions</p>
+                  </div>
+                </div>
+                <div class="flex items-center p-3 bg-blue-50 rounded-lg">
+                  <i class="fas fa-shield-alt text-blue-600 mr-3"></i>
+                  <div>
+                    <strong>Escrow &amp; Payout Fees</strong>
+                    <p class="text-sm text-gray-600">1-2% for payment security</p>
+                  </div>
+                </div>
+                <div class="flex items-center p-3 bg-purple-50 rounded-lg">
+                  <i class="fas fa-shopping-cart text-purple-600 mr-3"></i>
+                  <div>
+                    <strong>Input Supplier Partnerships</strong>
+                    <p class="text-sm text-gray-600">5-10% commission on input sales</p>
+                  </div>
+                </div>
+                <div class="flex items-center p-3 bg-orange-50 rounded-lg">
+                  <i class="fas fa-certificate text-orange-600 mr-3"></i>
+                  <div>
+                    <strong>Premium Traceability</strong>
+                    <p class="text-sm text-gray-600">Export compliance services</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-lg shadow-sm">
+              <h3 class="serif-header text-xl font-semibold mb-6 text-gray-900">Cost Structure</h3>
+              <div class="space-y-4">
+                <div class="flex items-center p-3 bg-red-50 rounded-lg">
+                  <i class="fas fa-code text-red-600 mr-3"></i>
+                  <div>
+                    <strong>Technology Development</strong>
+                    <p class="text-sm text-gray-600">40% of initial investment</p>
+                  </div>
+                </div>
+                <div class="flex items-center p-3 bg-yellow-50 rounded-lg">
+                  <i class="fas fa-users text-yellow-600 mr-3"></i>
+                  <div>
+                    <strong>Operations &amp; Field Agents</strong>
+                    <p class="text-sm text-gray-600">35% for ground operations</p>
+                  </div>
+                </div>
+                <div class="flex items-center p-3 bg-teal-50 rounded-lg">
+                  <i class="fas fa-bullhorn text-teal-600 mr-3"></i>
+                  <div>
+                    <strong>Marketing &amp; Acquisition</strong>
+                    <p class="text-sm text-gray-600">15% for customer acquisition</p>
+                  </div>
+                </div>
+                <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                  <i class="fas fa-piggy-bank text-gray-600 mr-3"></i>
+                  <div>
+                    <strong>Working Capital</strong>
+                    <p class="text-sm text-gray-600">10% contingency buffer</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-8 rounded-lg shadow-sm mb-8">
+            <h3 class="serif-header text-2xl font-semibold mb-6 text-gray-900">3-Year Financial Projections</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead class="bg-gray-50">
+                  <tr>
+                    <th class="text-left p-4 font-semibold">Year</th>
+                    <th class="text-left p-4 font-semibold">Users</th>
+                    <th class="text-left p-4 font-semibold">Revenue</th>
+                    <th class="text-left p-4 font-semibold">Gross Margin</th>
+                    <th class="text-left p-4 font-semibold">Operating Cost</th>
+                    <th class="text-left p-4 font-semibold">Net Position</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                  <tr>
+                    <td class="p-4 font-medium">Year 1</td>
+                    <td class="p-4">1,000</td>
+                    <td class="p-4">$50,000</td>
+                    <td class="p-4">40%</td>
+                    <td class="p-4">$800,000</td>
+                    <td class="p-4 text-red-600">$(750,000)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-4 font-medium">Year 2</td>
+                    <td class="p-4">25,000</td>
+                    <td class="p-4">$500,000</td>
+                    <td class="p-4">60%</td>
+                    <td class="p-4">$1,200,000</td>
+                    <td class="p-4 text-red-600">$(700,000)</td>
+                  </tr>
+                  <tr class="bg-green-50">
+                    <td class="p-4 font-medium">Year 3</td>
+                    <td class="p-4">100,000</td>
+                    <td class="p-4">$2,500,000</td>
+                    <td class="p-4">70%</td>
+                    <td class="p-4">$2,000,000</td>
+                    <td class="p-4 text-green-600">$500,000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-lg text-center">
+              <div class="text-2xl font-bold text-blue-600 mb-2">$2.5M</div>
+              <div class="text-sm text-gray-700 mb-2">Investment Required</div>
+              <div class="text-xs text-gray-600">Pre-seed round for 18-24 months</div>
+            </div>
+            <div class="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-lg text-center">
+              <div class="text-2xl font-bold text-green-600 mb-2">36 Months</div>
+              <div class="text-sm text-gray-700 mb-2">Path to Profitability</div>
+              <div class="text-xs text-gray-600">Positive net position in Year 3</div>
+            </div>
+            <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-lg text-center">
+              <div class="text-2xl font-bold text-purple-600 mb-2">5:1</div>
+              <div class="text-sm text-gray-700 mb-2">LTV:CAC Ratio</div>
+              <div class="text-xs text-gray-600">Projected lifetime value metric</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Risk Analysis -->
+      <section id="risk-analysis" class="py-16 px-4">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="serif-header text-4xl font-bold mb-8 text-gray-900">9. Risk Analysis and Mitigation</h2>
+
+          <div class="grid md:grid-cols-3 gap-8 mb-12">
+            <div class="bg-red-50 p-6 rounded-lg">
+              <h3 class="serif-header text-xl font-semibold mb-4 text-red-900">
+                <i class="fas fa-exclamation-triangle text-red-600 mr-2"></i>
+                Market &amp; Adoption Risks
+              </h3>
+              <ul class="space-y-3 text-sm text-gray-700">
+                <li class="flex items-start">
+                  <i class="fas fa-circle text-red-400 text-xs mt-2 mr-2"></i>
+                  <span>Low farmer adoption due to digital literacy barriers</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-circle text-red-400 text-xs mt-2 mr-2"></i>
+                  <span>Competition from established players with more resources</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-circle text-red-400 text-xs mt-2 mr-2"></i>
+                  <span>Economic volatility and currency fluctuations</span>
+                </li>
+              </ul>
+              <div class="mt-4 p-3 bg-red-100 rounded-lg">
+                <p class="text-xs text-red-800">
+                  <strong>Mitigation:</strong> User-centric design, field agent training, strong competitive differentiation
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-yellow-50 p-6 rounded-lg">
+              <h3 class="serif-header text-xl font-semibold mb-4 text-yellow-900">
+                <i class="fas fa-cogs text-yellow-600 mr-2"></i>
+                Operational &amp; Technical Risks
+              </h3>
+              <ul class="space-y-3 text-sm text-gray-700">
+                <li class="flex items-start">
+                  <i class="fas fa-circle text-yellow-400 text-xs mt-2 mr-2"></i>
+                  <span>Scalability challenges with field agent model</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-circle text-yellow-400 text-xs mt-2 mr-2"></i>
+                  <span>Data security and privacy concerns</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-circle text-yellow-400 text-xs mt-2 mr-2"></i>
+                  <span>Reliance on third-party infrastructure</span>
+                </li>
+              </ul>
+              <div class="mt-4 p-3 bg-yellow-100 rounded-lg">
+                <p class="text-xs text-yellow-800">
+                  <strong>Mitigation:</strong> Robust training systems, secure cloud architecture, offline-first design
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-blue-50 p-6 rounded-lg">
+              <h3 class="serif-header text-xl font-semibold mb-4 text-blue-900">
+                <i class="fas fa-gavel text-blue-600 mr-2"></i>
+                Regulatory &amp; Compliance Risks
+              </h3>
+              <ul class="space-y-3 text-sm text-gray-700">
+                <li class="flex items-start">
+                  <i class="fas fa-circle text-blue-400 text-xs mt-2 mr-2"></i>
+                  <span>Changes in government agricultural policies</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-circle text-blue-400 text-xs mt-2 mr-2"></i>
+                  <span>Evolving international trade regulations</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-circle text-blue-400 text-xs mt-2 mr-2"></i>
+                  <span>Data privacy and financial compliance requirements</span>
+                </li>
+              </ul>
+              <div class="mt-4 p-3 bg-blue-100 rounded-lg">
+                <p class="text-xs text-blue-800">
+                  <strong>Mitigation:</strong> Regulatory monitoring, government engagement, flexible compliance systems
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-8 rounded-lg shadow-sm">
+            <h3 class="serif-header text-2xl font-semibold mb-6 text-gray-900">Key Mitigation Strategies</h3>
+            <div class="grid md:grid-cols-2 gap-8">
+              <div>
+                <h4 class="font-semibold mb-4 text-gray-900">Operational Excellence</h4>
+                <ul class="space-y-2 text-sm text-gray-700">
+                  <li><i class="fas fa-check text-green-500 mr-2"></i>Robust field agent training and management system</li>
+                  <li><i class="fas fa-check text-green-500 mr-2"></i>Strategic partnerships with local organizations</li>
+                  <li><i class="fas fa-check text-green-500 mr-2"></i>Comprehensive training and capacity building programs</li>
+                  <li><i class="fas fa-check text-green-500 mr-2"></i>Offline-first platform design for infrastructure resilience</li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="font-semibold mb-4 text-gray-900">Strategic Positioning</h4>
+                <ul class="space-y-2 text-sm text-gray-700">
+                  <li><i class="fas fa-check text-blue-500 mr-2"></i>Strong regulatory alignment with EUDR requirements</li>
+                  <li><i class="fas fa-check text-blue-500 mr-2"></i>Diversified revenue streams reducing market dependence</li>
+                  <li><i class="fas fa-check text-blue-500 mr-2"></i>Clear competitive differentiation through integration</li>
+                  <li><i class="fas fa-check text-blue-500 mr-2"></i>Phased expansion approach minimizing geographical risk</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Conclusion -->
+      <section id="conclusion" class="py-16 px-4 bg-gradient-to-br from-green-50 to-blue-50">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="serif-header text-4xl font-bold mb-8 text-gray-900">10. Conclusion and Investment Ask</h2>
+
+          <div class="bg-white p-8 rounded-lg shadow-sm mb-8">
+            <h3 class="serif-header text-2xl font-semibold mb-6 text-gray-900">Summary of Key Findings</h3>
+            <div class="grid md:grid-cols-2 gap-8">
+              <div>
+                <h4 class="font-semibold mb-4 text-gray-900">Market Opportunity</h4>
+                <p class="text-gray-700 mb-4">
+                  FarmSense Africa addresses critical systemic challenges in Africa&#39;s $300B+ agricultural sector, with urgent demand driven by EUDR regulations affecting over $3B in potential annual economic value.
+                </p>
+                <div class="bg-green-50 p-4 rounded-lg">
+                  <p class="text-sm text-green-800">
+                    <i class="fas fa-lightbulb mr-2"></i>
+                    <strong>Key Insight:</strong> The convergence of regulatory pressure, digital adoption, and market need creates unprecedented timing for comprehensive agricultural solutions.
+                  </p>
+                </div>
+              </div>
+              <div>
+                <h4 class="font-semibold mb-4 text-gray-900">Unique Solution</h4>
+                <p class="text-gray-700 mb-4">
+                  True seed-to-market integration combining AI-powered farm management, immutable traceability, secure escrow marketplace, and verified input supply - creating powerful competitive moats.
+                </p>
+                <div class="bg-blue-50 p-4 rounded-lg">
+                  <p class="text-sm text-blue-800">
+                    <i class="fas fa-shield-alt mr-2"></i>
+                    <strong>Competitive Advantage:</strong> Comprehensive ecosystem approach addresses multiple pain points simultaneously, creating high switching costs and network effects.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-8 mb-8">
+            <div class="bg-white p-8 rounded-lg shadow-sm">
+              <h3 class="serif-header text-xl font-semibold mb-6 text-gray-900">Investment Ask</h3>
+              <div class="text-center mb-6">
+                <div class="text-5xl font-bold text-green-600 mb-2">$2.5M</div>
+                <div class="text-gray-600">Pre-Seed Funding Requirement</div>
+                <div class="text-sm text-gray-500">For 18-24 months of operations</div>
+              </div>
+
+              <div class="space-y-4">
+                <div class="flex items-center justify-between p-3 bg-green-50 rounded-lg">
+                  <span class="font-medium">Product Development (40%)</span>
+                  <span class="text-green-600 font-semibold">$1.0M</span>
+                </div>
+                <div class="flex items-center justify-between p-3 bg-blue-50 rounded-lg">
+                  <span class="font-medium">Operations &amp; Team (35%)</span>
+                  <span class="text-blue-600 font-semibold">$875K</span>
+                </div>
+                <div class="flex items-center justify-between p-3 bg-purple-50 rounded-lg">
+                  <span class="font-medium">Marketing &amp; Acquisition (15%)</span>
+                  <span class="text-purple-600 font-semibold">$375K</span>
+                </div>
+                <div class="flex items-center justify-between p-3 bg-orange-50 rounded-lg">
+                  <span class="font-medium">Working Capital (10%)</span>
+                  <span class="text-orange-600 font-semibold">$250K</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-lg shadow-sm">
+              <h3 class="serif-header text-xl font-semibold mb-6 text-gray-900">Investor Alignment</h3>
+              <div class="space-y-6">
+                <div>
+                  <h4 class="font-semibold text-blue-700 mb-2">Angel Investors</h4>
+                  <p class="text-sm text-gray-700">Early-stage opportunity in transformative African agriculture with compelling social impact narrative</p>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-green-700 mb-2">Venture Capital</h4>
+                  <p class="text-sm text-gray-700">Scalable business model with clear path to profitability and massive pan-African expansion potential</p>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-purple-700 mb-2">Impact Investors</h4>
+                  <p class="text-sm text-gray-700">Direct alignment with SDGs through farmer empowerment, food security, and sustainable agricultural practices</p>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-orange-700 mb-2">Development Partners</h4>
+                  <p class="text-sm text-gray-700">Policy alignment with government agricultural development and export enablement objectives</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-gradient-to-r from-green-600 to-blue-600 text-white p-8 rounded-lg text-center">
+            <h3 class="serif-header text-2xl font-bold mb-4">The Future of African Agriculture</h3>
+            <p class="text-lg mb-6 max-w-3xl mx-auto">
+              FarmSense Africa represents more than a business opportunity - it&#39;s a catalyst for transforming African agriculture into a modern, sustainable engine of economic growth and food security, empowering millions of smallholder farmers to build prosperous livelihoods.
+            </p>
+            <div class="flex justify-center space-x-8 text-sm">
+              <div class="text-center">
+                <div class="text-2xl font-bold">100,000+</div>
+                <div class="opacity-90">Farmers Empowered</div>
+              </div>
+              <div class="text-center">
+                <div class="text-2xl font-bold">$2.5B+</div>
+                <div class="opacity-90">Market Opportunity</div>
+              </div>
+              <div class="text-center">
+                <div class="text-2xl font-bold">5 Years</div>
+                <div class="opacity-90">Pan-African Vision</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    
+                    // Close TOC on mobile after clicking a link
+                    if (window.innerWidth <= 1024) {
+                        document.querySelector('.toc-fixed').classList.remove('open');
+                        document.getElementById('toc-overlay').classList.add('hidden');
+                    }
+                }
+            });
+        });
+
+        // Add active state to TOC links based on scroll position
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const tocLinks = document.querySelectorAll('.toc-fixed a[href^="#"]');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            tocLinks.forEach(link => {
+                link.classList.remove('font-semibold', 'text-gray-900');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('font-semibold', 'text-gray-900');
+                }
+            });
+        });
+
+        // Toggle TOC for mobile
+        document.getElementById('toc-toggle').addEventListener('click', function() {
+            document.querySelector('.toc-fixed').classList.toggle('open');
+            document.getElementById('toc-overlay').classList.toggle('hidden');
+        });
+        
+        // Close TOC when clicking on overlay
+        document.getElementById('toc-overlay').addEventListener('click', function() {
+            document.querySelector('.toc-fixed').classList.remove('open');
+            this.classList.add('hidden');
+        });
+        
+        // On window resize, if we are above 1024px, close the TOC and hide the overlay
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 1024) {
+                document.querySelector('.toc-fixed').classList.remove('open');
+                document.getElementById('toc-overlay').classList.add('hidden');
+            }
+        });
+    </script>
+  
+
+</body></html>
